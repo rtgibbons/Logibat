@@ -10,6 +10,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var scanning = false
     private var lastScan = ScanResult()
     private var checkedAt: Date?
+    /// The most recent reading of each device seen since launch, for devices that drop off.
+    private var lastSeen: [String: (reading: BatteryReading, at: Date)] = [:]
     private var hideDisconnected: Bool {
         get { UserDefaults.standard.bool(forKey: "hideDisconnected") }
         set { UserDefaults.standard.set(newValue, forKey: "hideDisconnected") }
@@ -78,8 +80,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 if CommandLine.arguments.contains("--trace") {
                     print("scan:", result.readings.map { "\($0.name) \($0.percent)%\($0.charging ? " charging" : "")" }, "interval:", Int(self.pollInterval))
                 }
+                let now = Date()
                 self.lastScan = result
-                self.checkedAt = Date()
+                self.checkedAt = now
+                for reading in result.readings { self.lastSeen[reading.id] = (reading, now) }
                 self.scanning = false
                 self.render()
                 if self.rescanQueued {
@@ -119,6 +123,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let label = "\(reading.name) · \(reading.approximate ? "≈" : "")\(reading.percent)%\(reading.charging ? " · charging" : "")"
             let row = NSMenuItem(title: label, action: nil, keyEquivalent: "")
             row.image = deviceIcon(reading.kind)
+            menu.addItem(row)
+        }
+        // Devices read earlier but missing now. The status icon stays dashed; this row only
+        // says what the device reported last and when, so it is never mistaken for current.
+        let current = Set(lastScan.readings.map(\.id))
+        for (reading, date) in lastSeen.values.filter({ !current.contains($0.reading.id) }).sorted(by: { $0.reading.name < $1.reading.name }) {
+            let when = date.formatted(date: Calendar.current.isDateInToday(date) ? .omitted : .abbreviated, time: .shortened)
+            let row = NSMenuItem(title: "\(reading.name) · last seen \(reading.approximate ? "≈" : "")\(reading.percent)% at \(when)", action: nil, keyEquivalent: "")
+            row.image = deviceIcon(reading.kind, absent: true)
             menu.addItem(row)
         }
         if let date = checkedAt {

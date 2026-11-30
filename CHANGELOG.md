@@ -9,6 +9,7 @@ All notable changes to Logibat are documented here. The format follows [Keep a C
 - Live updates: the menu bar updates within about two seconds when a device switches on or off, starts or stops charging, or reports a new battery level. Logibat listens for HID++ events from the receiver and devices instead of relying on polling. See [docs/LIVE-UPDATES.md](docs/LIVE-UPDATES.md).
 - "Hide disconnected devices" menu option. Icons for devices without battery data are hidden; when no device reports data, a dashed mouse icon stays visible so the menu remains reachable.
 - `--trace` output now includes monitor events and scan results, flushed line by line.
+- The menu lists devices that dropped off with their last reading and time, such as "MX Master 4 · last seen 80% at 14:02". The status icon stays dashed, so an old value is never shown as current. Readings are kept in memory only, since launch.
 
 ### Changed
 
