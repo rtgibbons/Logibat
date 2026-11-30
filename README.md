@@ -58,7 +58,7 @@ The implementation also probes Unifying receiver slots and direct Bluetooth vend
 
 ## Check battery percentages in the macOS menu bar
 
-Click either status icon to see the detected devices and last check time.
+Click either status icon to see the detected devices and last check time. A device that was read earlier but is not reachable now is listed with its last reading and when it was taken, such as "last seen 80% at 14:02".
 
 - **Refresh now** — Read both batteries now.
 - **Launch at login** — Start Logibat automatically when you sign in.
