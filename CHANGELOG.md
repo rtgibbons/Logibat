@@ -16,6 +16,8 @@ All notable changes to Logibat are documented here. The format follows [Keep a C
 - The periodic check runs every 10 minutes as a safety net when live updates are available, and stays at every two minutes when they are not. The menu shows which mode is active.
 - A change that arrives during a scan now triggers another scan when it finishes, instead of being dropped.
 
+Tested with an MX Master 4 over a Logi Bolt USB receiver on an Apple silicon Mac running macOS 27.2.1, both before these changes (1.0.1 baseline) and after.
+
 ## [1.0.1] - 2026-10-20
 
 ### Added
@@ -41,6 +43,6 @@ All notable changes to Logibat are documented here. The format follows [Keep a C
 
 Tested with MX Keys S and MX Master 3S over a Logi Bolt USB receiver on macOS 15.7.9. Menus were in Dutch in this release.
 
-[Unreleased]: https://github.com/rtgibbons/Logibat/compare/v1.0.1...main
+[Unreleased]: https://github.com/rtgibbons/Logibat/compare/7b4e8a1...main
 [1.0.1]: https://github.com/Numixo/Logibat/releases/tag/v1.0.1
 [1.0]: https://github.com/Numixo/Logibat/releases/tag/v1.0
