@@ -124,6 +124,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let row = NSMenuItem(title: label, action: nil, keyEquivalent: "")
             row.image = deviceIcon(reading.kind)
             menu.addItem(row)
+            if let details = powerDetails(reading) {
+                let detail = NSMenuItem(title: details, action: nil, keyEquivalent: "")
+                detail.indentationLevel = 1
+                menu.addItem(detail)
+            }
         }
         // Devices read earlier but missing now. The status icon stays dashed; this row only
         // says what the device reported last and when, so it is never mistaken for current.
@@ -152,6 +157,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         let quit = menu.addItem(withTitle: "Quit Logibat", action: #selector(quit), keyEquivalent: "q")
         quit.target = self
+    }
+
+    /// Unified Battery extras, shown as reported. Their values are undocumented, so any
+    /// non-zero value is shown as "yes" with the raw byte.
+    private func powerDetails(_ reading: BatteryReading) -> String? {
+        let fields = [("External power", reading.externalPower),
+                      ("Fast charging", reading.fastCharging),
+                      ("Removable battery", reading.removableBattery)]
+        let parts = fields.compactMap { label, value in
+            value.map { "\(label): \($0 == 0 ? "no" : String(format: "yes (0x%02X)", $0))" }
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
     @objc private func openPermissions() {
