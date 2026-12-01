@@ -17,6 +17,7 @@ All notable changes to Logibat are documented here. The format follows [Keep a C
 - Devices without battery data show a dashed outline of their icon instead of a dash.
 - The periodic check runs every 10 minutes as a safety net when live updates are available, and stays at every two minutes when they are not. The menu shows which mode is active.
 - A change that arrives during a scan now triggers another scan when it finishes, instead of being dropped.
+- Live updates also recognize HID++ battery events sent as short reports, as older Battery Status (`0x1000`) devices may do.
 
 Tested with an MX Master 4 over a Logi Bolt USB receiver on an Apple silicon Mac running macOS 27.2.1, both before these changes (1.0.1 baseline) and after.
 
