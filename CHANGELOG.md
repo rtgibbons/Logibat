@@ -10,7 +10,7 @@ All notable changes to Logibat are documented here. The format follows [Keep a C
 - "Hide disconnected devices" menu option. Icons for devices without battery data are hidden; when no device reports data, a dashed mouse icon stays visible so the menu remains reachable.
 - `--trace` output now includes monitor events and scan results, flushed line by line.
 - The menu lists devices that dropped off with their last reading and time, such as "MX Master 4 · last seen 80% at 14:02". The status icon stays dashed, so an old value is never shown as current. Readings are kept in memory only, since launch.
-- Power details row under each device in the menu: external power, fast charging, and removable battery, read from Unified Battery (`0x1004`) status bytes 3 to 5. The values are undocumented, so zero shows as "no" and anything else as "yes" with the raw byte.
+- Device details submenu: each device row opens a submenu with battery, charging, external power, fast charging, and removable battery, read from Unified Battery (`0x1004`) status bytes 3 to 5. The values are undocumented, so zero shows as "no" and anything else as "yes" with the raw byte.
 
 ### Changed
 
